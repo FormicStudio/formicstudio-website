@@ -129,6 +129,7 @@ h2 { margin: 0; font-size: clamp(29px, 3.3vw, 44px); font-weight: 700; line-heig
 .document h3 { font-size: 17px; }
 .document p, .document li { color: var(--ink-soft); font-size: 14px; }
 .document a { color: var(--accent); }
+.document .button-primary { color: white; }
 .document .updated { font-size: 12px; }
 .faq details { border-bottom: 1px solid var(--line); }
 .faq summary { padding: 20px 0; font-size: 14px; font-weight: 650; cursor: pointer; }
