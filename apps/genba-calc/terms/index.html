@@ -15,6 +15,12 @@
     a { color: #0071e3; }
     .back { display: inline-block; margin-bottom: 32px; font-size: 1rem; color: #0071e3; text-decoration: none; }
     .back:hover { text-decoration: underline; }
+    @media (max-width: 560px) {
+      /* Fit the column to whole characters so the left and right margins look equal. */
+      body { padding-inline: calc((100vw - round(down, 100vw - 40px, 1.0625rem)) / 2); }
+      h1, .updated { text-align: center; }
+      ol { padding-left: 2.125rem; }
+    }
   </style>
 </head>
 <body>

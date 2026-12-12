@@ -158,6 +158,14 @@ h2 { margin: 0; font-size: clamp(26px, 2.8vw, 36px); font-weight: 700; line-heig
   .footer-inner { row-gap: 22px; }
 }
 @media (max-width: 560px) {
+  /* Phones: centre short copy so the right side is not left empty, breaking lines only
+     at punctuation and <wbr>. Long text (.policy, .faq) stays left-aligned. */
+  main, .site-nav, .site-footer { text-align: center; }
+  main p, .faq summary { word-break: keep-all; overflow-wrap: anywhere; }
+  main p { text-wrap: balance; }
+  .faq, .policy { text-align: left; }
+  .faq p, .policy p { word-break: normal; text-wrap: wrap; }
+  .policy .updated { text-align: center; }
   .container { width: calc(100% - 40px); }
   .site-header, .site-nav { padding-inline: 20px; }
   .brand { font-size: 17px; gap: 9px; }
@@ -165,8 +173,9 @@ h2 { margin: 0; font-size: clamp(26px, 2.8vw, 36px); font-weight: 700; line-heig
   h2 { font-size: 26px; }
   .section-title { margin-bottom: 20px; }
   .button, .appstore-link { display: flex; width: 100%; }
-  .button { gap: 24px; padding-inline: 20px; }
-  .appstore-link { padding-inline: 20px; }
+  .button, .appstore-link { justify-content: center; padding-inline: 20px; }
+  .button, .card-link, .info-links a, .directory-row a, .contact-options a, .site-nav .nav-contact { justify-content: center; gap: 10px; }
+  .appstore-link { text-align: left; }
   /* The header already shows the logo, so the large one is desktop only. */
   .hero { grid-template-columns: 1fr; padding-block: 40px 48px; }
   .hero h1 { font-size: clamp(31px,8.7vw,46px); }
@@ -180,22 +189,28 @@ h2 { margin: 0; font-size: clamp(26px, 2.8vw, 36px); font-weight: 700; line-heig
   .app-tagline { font-size: 17px; }
   .about-copy > p, .document p, .document li, .page-hero p, .info-links a, .faq summary { font-size: 16px; line-height: 1.8; }
   .studio-data { margin-top: 24px; }
+  .studio-data dt { text-align: left; }
+  .studio-data dd { text-align: right; }
   .directory-row { gap: 12px; padding: 24px 0; }
   .directory-row nav { flex-direction: column; gap: 4px; }
-  .directory-row a { display: flex; justify-content: space-between; padding: 6px 0; font-size: 16px; }
+  .directory-row a { display: flex; padding: 6px 0; font-size: 16px; }
+  .directory-row a span { margin-left: 0; }
   .contact-section p { margin-top: 0; font-size: 16px; }
   .contact-options > p { margin-top: 16px; font-size: 14px; }
   .contact-options strong { font-size: 18px; }
-  .footer-inner { flex-direction: column; align-items: start; gap: 16px; }
-  .site-footer nav { gap: 20px; }
+  .footer-inner { flex-direction: column; gap: 16px; }
+  .site-footer nav { justify-content: center; gap: 20px; }
   .site-footer p { margin: 0; }
   .site-footer > .footer-brand, .site-footer > nav, .site-footer > p { margin: 20px; }
+  .site-footer > .footer-brand { display: flex; align-items: center; justify-content: center; gap: 9px; }
   .page-hero { padding: 36px 20px 32px; }
   .page-hero p { margin-top: 12px; }
   .page-hero h1 { font-size: 31px; }
   .page-hero h1 .app-subtitle { margin-top: 4px; font-size: 18px; }
   .page-hero .appstore-link { margin-top: 24px; }
   .document { padding: 36px 20px 48px; }
+  /* Fit the column to whole 16px characters so the left and right margins look equal. */
+  .policy { padding-inline: calc((100vw - round(down, 100vw - 40px, 16px)) / 2); }
   .document section { margin-bottom: 36px; }
   .document h2 { margin-bottom: 14px; padding-bottom: 10px; font-size: 22px; }
   .document .updated, .document .note { font-size: 14px; }
